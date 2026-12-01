@@ -11,5 +11,14 @@ if [[ -e .env || -L .env || -e .env.testing || -L .env.testing || -e bootstrap/c
     exit 2
 fi
 
-mkdir -p build/reportes
-php vendor/bin/phpunit --log-junit build/reportes/phpunit.xml
+reportes=build/reportes
+mkdir -p "$reportes"
+rm -rf -- "$reportes/cobertura"
+rm -f -- "$reportes/phpunit.xml" "$reportes/clover.xml"
+
+php -d memory_limit=512M -d xdebug.mode=coverage vendor/bin/phpunit \
+    --log-junit "$reportes/phpunit.xml" \
+    --coverage-clover "$reportes/clover.xml" \
+    --coverage-html "$reportes/cobertura"
+
+php scripts/lab7-cobertura.php "$reportes/clover.xml" 80 "${LAB7_COVERAGE_SCOPE:-reservas}"

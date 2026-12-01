@@ -23,8 +23,15 @@ jobs:
           php-version: '8.3'
           extensions: pdo_sqlite, sqlite3, mbstring, exif, fileinfo, bcmath, gmp, gd, intl
           tools: composer:v2
-          coverage: none
+          coverage: xdebug
       - name: Instalar dependencias bloqueadas
         run: composer install --no-plugins --no-scripts --no-interaction --prefer-dist --no-progress
       - name: Ejecutar pruebas
         run: composer test:ci
+      - name: Guardar reportes de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes
+          path: build/reportes/
+          if-no-files-found: warn
