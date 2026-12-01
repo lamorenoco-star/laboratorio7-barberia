@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    if: github.repository != 'pacificcodee-star/unabarberiamuychimbita'
+    if: github.repository == 'lamorenoco-star/laboratorio7-barberia'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

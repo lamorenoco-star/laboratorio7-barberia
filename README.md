@@ -1,6 +1,8 @@
+[![CI](https://github.com/lamorenoco-star/laboratorio7-barberia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lamorenoco-star/laboratorio7-barberia/actions/workflows/ci.yml)
+
 ## Laboratorio 7 · CI/CD
 
-Copia académica basada en Una Barbería Muy Chimbita. El laboratorio usa Laravel, PHPUnit con SQLite en memoria y Vite. La insignia de Actions queda pendiente de un repositorio académico autorizado.
+Copia académica basada en Una Barbería Muy Chimbita. El laboratorio usa Laravel, PHPUnit con SQLite en memoria y Vite. El laboratorio se ejecuta en el repositorio académico y usa SQLite en memoria.
 
 Instalación inicial en la copia sin archivos `.env` ni configuración cacheada:
 
