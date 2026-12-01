@@ -21,4 +21,4 @@ php -d memory_limit=512M -d xdebug.mode=coverage vendor/bin/phpunit \
     --coverage-clover "$reportes/clover.xml" \
     --coverage-html "$reportes/cobertura"
 
-php scripts/lab7-cobertura.php "$reportes/clover.xml" 80 "${LAB7_COVERAGE_SCOPE:-reservas}"
+php scripts/lab7-cobertura.php "$reportes/clover.xml" 80 "${LAB7_COVERAGE_SCOPE:-global}"
