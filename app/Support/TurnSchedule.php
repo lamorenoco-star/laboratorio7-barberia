@@ -65,7 +65,7 @@ final class TurnSchedule
 
     public static function deadlineAt(CarbonInterface $day, array $settings, int $leadMinutes = 0): ?Carbon
     {
-        return self::closingAt($day, $settings)?->subMinutes(max(0, $leadMinutes));
+        return self::closingAt($day, $settings)?->subMinutes(max(0, $leadMinutes) + 5);
     }
 
     /**
