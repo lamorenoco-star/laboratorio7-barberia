@@ -29,3 +29,4 @@ yarn-error.log
 *.tgz
 /deploy/.env.render
 /public/page-cache
+/build/

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.repository != 'pacificcodee-star/unabarberiamuychimbita'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, mbstring, exif, fileinfo, bcmath, gmp, gd, intl
+          tools: composer:v2
+          coverage: none
+      - name: Instalar dependencias bloqueadas
+        run: composer install --no-plugins --no-scripts --no-interaction --prefer-dist --no-progress
+      - name: Ejecutar pruebas
+        run: composer test:ci

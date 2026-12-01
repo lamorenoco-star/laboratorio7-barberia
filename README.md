@@ -1,3 +1,19 @@
+## Laboratorio 7 · CI/CD
+
+Copia académica basada en Una Barbería Muy Chimbita. El laboratorio usa Laravel, PHPUnit con SQLite en memoria y Vite. La insignia de Actions queda pendiente de un repositorio académico autorizado.
+
+Instalación inicial en la copia sin archivos `.env` ni configuración cacheada:
+
+```bash
+composer install --no-plugins --no-scripts --no-interaction --prefer-dist --no-progress
+```
+
+Comando único de la suite, también usado en CI:
+
+```bash
+composer test:ci
+```
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
